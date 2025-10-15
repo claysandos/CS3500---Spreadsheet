@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GUI.MainPage"
+             Loaded="OnPageLoaded">
+
+    <ContentPage.MenuBarItems>
+        <MenuBarItem Text="File">
+            <MenuFlyoutItem Text="New" Clicked="FileMenuNew">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Ctrl" Key="N"></KeyboardAccelerator>
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+
+            <MenuFlyoutItem Text="Open" Clicked="FileMenuOpenAsync">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Ctrl" Key="O"></KeyboardAccelerator>
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+
+            <MenuFlyoutItem Text="Save" Clicked="FileMenuSaveAsync">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Ctrl" Key="S"></KeyboardAccelerator>
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+
+
+        </MenuBarItem>
+        <MenuBarItem Text="Help">
+            <MenuFlyoutItem Text="Help Page" Clicked="HelpMenu"/>
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+
+    <VerticalStackLayout x:Name="Entire">
+        <Border
+            StrokeThickness="1"
+            HeightRequest="40">
+            <HorizontalStackLayout x:Name="CellInfoWidgets">
+                <Label x:Name="currentCell" Text="CURRENT CELL" HorizontalTextAlignment="Center" WidthRequest="149"/>
+                <Label x:Name="name" Text="NAME" HorizontalTextAlignment="Center" WidthRequest="150"/>
+                <Label x:Name="value" Text="VALUE" HorizontalTextAlignment="Center" WidthRequest="150"/>
+                <Entry x:Name="contents" Placeholder="CONTENTS" HorizontalTextAlignment="Center" WidthRequest="150" Completed="OnEntryComplete"/>
+            </HorizontalStackLayout>
+        </Border>
+
+        <HorizontalStackLayout x:Name="TopLabels" BackgroundColor="DimGray"/>
+
+        <ScrollView HeightRequest="900" HorizontalOptions="FillAndExpand" HorizontalScrollBarVisibility="Always" VerticalOptions="FillAndExpand" VerticalScrollBarVisibility="Always" Orientation="Both">
+            <HorizontalStackLayout>
+                <VerticalStackLayout x:Name="LeftLabels" BackgroundColor="DimGray"></VerticalStackLayout>
+                <VerticalStackLayout x:Name="Grid" BackgroundColor="LightBlue"></VerticalStackLayout>
+            </HorizontalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+
+
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CellStyle"  TargetType="VerticalStackLayout">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="Cells">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Entry.BackgroundColor" Value="Transparent"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Focused">
+                                <VisualState.Setters>
+                                    <Setter Property="Entry.BackgroundColor" Value="Pink"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Property="Entry.BackgroundColor" Value="LightGray"/>
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+</ContentPage>
